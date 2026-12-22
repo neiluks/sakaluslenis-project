@@ -68,13 +68,13 @@ nav .items .item {
   padding: 9px 18px;
 }
 
-.gallery-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  align-items: start;
-  gap: 11px;
-  columns: initial;
+.gallery-showcase {
   padding: 0 clamp(12px, 3vw, 50px);
+}
+
+.gallery-container {
+  gap: 8px;
+  padding: 0;
 }
 
 .gallery-container .image img {
@@ -130,6 +130,20 @@ nav .items .item {
     width: 48px;
     height: 44px;
     font-size: 28px;
+  }
+
+  .gallery-slide-button {
+    width: 44px;
+    height: 48px;
+    font-size: 25px;
+  }
+
+  .gallery-slide-button--previous {
+    left: 8px;
+  }
+
+  .gallery-slide-button--next {
+    right: 8px;
   }
 
   .carousel__indicator {
@@ -224,8 +238,11 @@ nav .items .item {
   }
 
   .gallery-container {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .gallery-container .image {
+    flex-basis: calc((100% - 12px) / 3);
   }
 
   .logos-container {

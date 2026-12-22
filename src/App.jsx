@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './styles/background.css'
 import './styles/general.css'
 import './styles/header.css'
@@ -41,9 +41,17 @@ const categories = [
   ['laisvalaikis', 'Laisvalaikis'],
 ]
 
+const initialGalleryImageCount = 8
+
 function App() {
   const [slide, setSlide] = useState(0)
   const [filter, setFilter] = useState('visi')
+  const [showAllImages, setShowAllImages] = useState(false)
+  const [featuredImage, setFeaturedImage] = useState(galleryImages[0])
+  const [prefersReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [isGalleryInteractionPaused, setIsGalleryInteractionPaused] = useState(false)
   const [selectedImage, setSelectedImage] = useState(null)
 
   useEffect(() => {
@@ -63,6 +71,66 @@ function App() {
 
   const moveSlide = (nextSlide) => {
     setSlide(Math.min(Math.max(nextSlide, 0), carouselImages.length - 1))
+  }
+
+  const filteredGalleryImages = useMemo(
+    () => galleryImages.filter((image) => filter === 'visi' || image.category === filter),
+    [filter],
+  )
+  const visibleGalleryImages = useMemo(
+    () => (showAllImages
+      ? filteredGalleryImages
+      : filteredGalleryImages.slice(0, initialGalleryImageCount)),
+    [filteredGalleryImages, showAllImages],
+  )
+
+  useEffect(() => {
+    if (
+      prefersReducedMotion ||
+      isGalleryInteractionPaused ||
+      filteredGalleryImages.length < 2
+    ) {
+      return undefined
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      const currentIndex = filteredGalleryImages.findIndex(
+        (image) => image.file === featuredImage.file,
+      )
+      const nextIndex = (currentIndex + 1) % filteredGalleryImages.length
+      setFeaturedImage(filteredGalleryImages[nextIndex])
+    }, 5000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [
+    featuredImage.file,
+    filteredGalleryImages,
+    isGalleryInteractionPaused,
+    prefersReducedMotion,
+  ])
+
+  const selectGalleryCategory = (name) => {
+    const firstImage = galleryImages.find(
+      (image) => name === 'visi' || image.category === name,
+    )
+    setFilter(name)
+    setShowAllImages(false)
+    if (firstImage) setFeaturedImage(firstImage)
+  }
+
+  const toggleGalleryImages = () => {
+    setShowAllImages((isExpanded) => !isExpanded)
+  }
+
+  const moveGalleryImage = (direction) => {
+    if (filteredGalleryImages.length < 2) return
+
+    const currentIndex = filteredGalleryImages.findIndex(
+      (image) => image.file === featuredImage.file,
+    )
+    const nextIndex = (Math.max(currentIndex, 0) + direction + filteredGalleryImages.length)
+      % filteredGalleryImages.length
+    setFeaturedImage(filteredGalleryImages[nextIndex])
   }
 
   return (
@@ -196,7 +264,7 @@ function App() {
                     className={`item${filter === name ? ' active' : ''}`}
                     data-name={name}
                     key={name}
-                    onClick={() => setFilter(name)}
+                    onClick={() => selectGalleryCategory(name)}
                     type="button"
                     aria-pressed={filter === name}
                   >
@@ -206,20 +274,85 @@ function App() {
               </div>
             </nav>
 
-            <div className="gallery-container">
-              {galleryImages.map((image) => (
+            <div
+              className="gallery-showcase"
+              onMouseEnter={() => setIsGalleryInteractionPaused(true)}
+              onMouseLeave={() => setIsGalleryInteractionPaused(false)}
+              onFocusCapture={() => setIsGalleryInteractionPaused(true)}
+              onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setIsGalleryInteractionPaused(false)
+                }
+              }}
+            >
+              <div
+                className="gallery-featured-frame"
+              >
                 <button
-                  className={`image${filter !== 'visi' && filter !== image.category ? ' hide' : ' show'}`}
-                  data-name={image.category}
-                  key={image.file}
-                  onClick={() => setSelectedImage(image)}
+                  className="gallery-featured-image"
                   type="button"
-                  aria-label={`Peržiūrėti nuotrauką: ${image.category}`}
+                  onClick={() => setSelectedImage(featuredImage)}
+                  aria-label="Padidinti pasirinktą nuotrauką"
                 >
-                  <img src={`/images/${image.file}`} alt={image.category} loading="lazy" />
+                  <img
+                    key={featuredImage.file}
+                    src={`/images/${featuredImage.file}`}
+                    alt={featuredImage.category}
+                  />
                 </button>
-              ))}
+                <button
+                  className="gallery-slide-button gallery-slide-button--previous"
+                  type="button"
+                  onClick={() => moveGalleryImage(-1)}
+                  aria-label="Ankstesnė galerijos nuotrauka"
+                  disabled={filteredGalleryImages.length < 2}
+                >
+                  &larr;
+                </button>
+                <button
+                  className="gallery-slide-button gallery-slide-button--next"
+                  type="button"
+                  onClick={() => moveGalleryImage(1)}
+                  aria-label="Kita galerijos nuotrauka"
+                  disabled={filteredGalleryImages.length < 2}
+                >
+                  &rarr;
+                </button>
+              </div>
+              <div
+                id="gallery-images"
+                className="gallery-container"
+                role="group"
+                aria-label="Galerijos miniatiūros"
+              >
+                {visibleGalleryImages.map((image, index) => (
+                  <button
+                    className={`image show${featuredImage.file === image.file ? ' active' : ''}`}
+                    data-name={image.category}
+                    key={image.file}
+                    onClick={() => setFeaturedImage(image)}
+                    type="button"
+                    aria-label={`Rodyti nuotrauką ${index + 1}: ${image.category}`}
+                    aria-pressed={featuredImage.file === image.file}
+                  >
+                    <img src={`/images/${image.file}`} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
             </div>
+            {filteredGalleryImages.length > initialGalleryImageCount && (
+              <div className="gallery-toggle-container">
+                <button
+                  className="gallery-toggle-button"
+                  type="button"
+                  aria-controls="gallery-images"
+                  aria-expanded={showAllImages}
+                  onClick={toggleGalleryImages}
+                >
+                  {showAllImages ? 'Rodyti mažiau' : 'Rodyti daugiau'}
+                </button>
+              </div>
+            )}
 
             <section className="reserve-container" aria-label="Rezervacija">
               <h2 id="reserve" className="reserve">Rezervuok jau dabar</h2>
@@ -261,7 +394,7 @@ function App() {
             <a href="https://maps.google.com/?q=55.93609,22.345365">Sakalų I km., Viešvėnų sen., Telšių rajonas</a>
           </div>
         </div>
-        <a className="copyright">© 2025 Sodyba Sakalų slėnis</a>
+        <a className="copyright">© 2027 Sodyba Sakalų slėnis</a>
       </footer>
     </>
   )
