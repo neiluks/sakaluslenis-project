@@ -1,0 +1,239 @@
+html {
+  scroll-padding-top: 80px;
+}
+
+.header .sections {
+  width: min(100% - 32px, 1200px);
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.right-section {
+  gap: clamp(16px, 4vw, 40px);
+  font-size: 14px;
+}
+
+.section a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.welcome-texts {
+  height: clamp(320px, 38rem, 75vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sakalu-slenis-logo {
+  width: min(86vw, 680px);
+  height: auto;
+  max-height: 20rem;
+  padding: 5rem 0 0;
+}
+
+.carousel {
+  height: clamp(220px, 45vw, 630px);
+}
+
+.carousel__button {
+  width: 64px;
+  height: 48px;
+}
+
+.introductions {
+  padding: 4rem clamp(16px, 5vw, 48px) 24px;
+}
+
+.introduction,
+.second-introduction {
+  width: 100%;
+}
+
+.services {
+  flex-wrap: wrap;
+}
+
+.wrapper {
+  width: min(90%, 1570px);
+}
+
+.items {
+  padding: 0 16px;
+}
+
+nav .items .item {
+  min-height: 44px;
+  padding: 9px 18px;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: 11px;
+  columns: initial;
+  padding: 0 clamp(12px, 3vw, 50px);
+}
+
+.gallery-container .image img {
+  display: block;
+  margin: 0;
+}
+
+.preview-box {
+  width: min(900px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+}
+
+.preview-box .image-box {
+  height: min(70dvh, 700px);
+  max-height: calc(100dvh - 80px);
+}
+
+.details .icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.footer {
+  height: auto;
+  min-height: 150px;
+  align-items: flex-start;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.copyright {
+  font-size: 12px;
+}
+
+.map-container {
+  margin-right: clamp(12px, 3vw, 22px);
+  margin-left: clamp(12px, 3vw, 22px);
+}
+
+#map {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    width: 94%;
+    margin-top: 1rem;
+  }
+
+  .carousel__button {
+    width: 48px;
+    height: 44px;
+    font-size: 28px;
+  }
+
+  .carousel__indicator {
+    width: 12px;
+    height: 12px;
+    margin: 0 8px;
+  }
+
+  .carousel__indicator.current-slide {
+    width: 32px;
+  }
+
+  .introductions {
+    width: 94%;
+    padding-top: 2rem;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .introduction,
+  .second-introduction {
+    text-align: left;
+  }
+
+  .services {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .services-text {
+    justify-content: center;
+  }
+
+  .reserve {
+    font-size: clamp(24px, 5vw, 36px);
+    padding: 0 12px;
+  }
+
+  .phone-number {
+    font-size: clamp(22px, 5vw, 30px);
+  }
+
+  .footer {
+    width: min(88%, 520px);
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 12px;
+  }
+
+  .footer-heading h2 {
+    margin: 0 0 8px;
+  }
+
+  .closing-text {
+    width: 90%;
+    padding: 5rem 0;
+    font-size: clamp(17px, 4vw, 24px);
+  }
+}
+
+@media (max-width: 480px) {
+  .header .sections {
+    width: calc(100% - 24px);
+    gap: 12px;
+  }
+
+  .falcon-icon {
+    height: 32px;
+  }
+
+  .right-section {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .sakalu-slenis-logo {
+    width: 90vw;
+    padding-top: 4rem;
+  }
+
+  .wrapper {
+    width: 96%;
+  }
+
+  nav .items {
+    gap: 8px;
+  }
+
+  nav .items .item {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    padding: 0 12px;
+  }
+
+  .logos-container {
+    gap: 16px;
+    padding: 0 12px 2rem;
+  }
+
+  .destination {
+    font-size: 25px;
+  }
+}

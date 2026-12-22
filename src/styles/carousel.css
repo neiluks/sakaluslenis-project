@@ -40,10 +40,14 @@
 .carousel__button {
   position: absolute;
   top: 50%;
+  display: grid;
+  place-items: center;
   font-size: 46px;
+  line-height: 1;
   transform: translateY(-50%);
   width: 88px;
   height: 61px;
+  padding: 0;
   background: rgba(255, 255, 255, .1);
   border: 2px solid rgb(255, 255, 255);
   color: white;

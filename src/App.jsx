@@ -6,6 +6,7 @@ import './styles/carousel.css'
 import './styles/gallery.css'
 import './styles/footer.css'
 import './styles/map.css'
+import './styles/responsive.css'
 
 const carouselImages = ['sodyba.jpeg', 'sodyba2.jpeg', 'sodyba3.jpeg', 'sodyba4.jpeg']
 
