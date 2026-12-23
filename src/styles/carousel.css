@@ -37,34 +37,6 @@
   height: 100%;
 }
 
-.carousel__button {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 46px;
-  line-height: 1;
-  transform: translateY(-50%);
-  width: 88px;
-  height: 61px;
-  padding: 0;
-  background: rgba(255, 255, 255, .1);
-  border: 2px solid rgb(255, 255, 255);
-  color: white;
-  backdrop-filter: blur(1px);
-  border-radius: 50px;
-  cursor: pointer;
-  z-index: 1;
-}
-
-.carousel__button--left {
-  left: 10px;
-}
-
-.carousel__button--right {
-  right: 10px;
-}
-
 .carousel__nav {
   display: flex;
   justify-content: center;
@@ -86,16 +58,6 @@
 .carousel__indicator.current-slide {
   background: rgb(255, 255, 255);
   width: 40px;
-}
-
-.is-hidden { display: none; }
-
-@media (max-width: 800px) {
-  .carousel__button {
-    font-size: 20px;
-    width: 62px;
-    height: 35px;
-  }
 }
 
 @media (max-width: 1000px) {

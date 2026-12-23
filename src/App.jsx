@@ -68,6 +68,7 @@ function App() {
   const [prefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+  const [isCarouselInteractionPaused, setIsCarouselInteractionPaused] = useState(false)
   const [isGalleryInteractionPaused, setIsGalleryInteractionPaused] = useState(false)
   const [selectedImage, setSelectedImage] = useState(null)
 
@@ -86,9 +87,21 @@ function App() {
     }
   }, [selectedImage])
 
-  const moveSlide = (nextSlide) => {
-    setSlide(Math.min(Math.max(nextSlide, 0), carouselImages.length - 1))
-  }
+  useEffect(() => {
+    if (
+      prefersReducedMotion ||
+      isCarouselInteractionPaused ||
+      carouselImages.length < 2
+    ) {
+      return undefined
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setSlide((currentSlide) => (currentSlide + 1) % carouselImages.length)
+    }, 5000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [isCarouselInteractionPaused, prefersReducedMotion, slide])
 
   useEffect(() => {
     if (
@@ -200,15 +213,18 @@ function App() {
         </div>
 
         <main className="content">
-          <section className="carousel" aria-label="Sodybos nuotraukos">
-            <button
-              className={`carousel__button carousel__button--left${slide === 0 ? ' is-hidden' : ''}`}
-              type="button"
-              onClick={() => moveSlide(slide - 1)}
-              aria-label="Ankstesnė nuotrauka"
-            >
-              &larr;
-            </button>
+          <section
+            className="carousel"
+            aria-label="Sodybos nuotraukos"
+            onMouseEnter={() => setIsCarouselInteractionPaused(true)}
+            onMouseLeave={() => setIsCarouselInteractionPaused(false)}
+            onFocusCapture={() => setIsCarouselInteractionPaused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsCarouselInteractionPaused(false)
+              }
+            }}
+          >
             <div className="carousel__track-container">
               <ul className="carousel__track" style={{ transform: `translateX(-${slide * 100}%)` }}>
                 {carouselImages.map((image, index) => (
@@ -227,21 +243,13 @@ function App() {
                 ))}
               </ul>
             </div>
-            <button
-              className={`carousel__button carousel__button--right${slide === carouselImages.length - 1 ? ' is-hidden' : ''}`}
-              type="button"
-              onClick={() => moveSlide(slide + 1)}
-              aria-label="Kita nuotrauka"
-            >
-              &rarr;
-            </button>
             <div className="carousel__nav" aria-label="Pasirinkti nuotrauką">
               {carouselImages.map((image, index) => (
                 <button
                   className={`carousel__indicator${slide === index ? ' current-slide' : ''}`}
-                  key={image}
+                  key={image.file}
                   type="button"
-                  onClick={() => moveSlide(index)}
+                  onClick={() => setSlide(index)}
                   aria-label={`Rodyti nuotrauką ${index + 1}`}
                   aria-current={slide === index ? 'true' : undefined}
                 />

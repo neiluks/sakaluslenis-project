@@ -37,11 +37,6 @@ html {
   height: clamp(220px, 45vw, 630px);
 }
 
-.carousel__button {
-  width: 64px;
-  height: 48px;
-}
-
 .introductions {
   padding: 4rem clamp(16px, 5vw, 48px) 24px;
 }
@@ -115,12 +110,6 @@ html {
   .carousel {
     width: 94%;
     margin-top: 1rem;
-  }
-
-  .carousel__button {
-    width: 48px;
-    height: 44px;
-    font-size: 28px;
   }
 
   .gallery-slide-button {
