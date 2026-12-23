@@ -9,7 +9,16 @@ import './styles/map.css'
 import './styles/responsive.css'
 
 // const carouselImages = ['sodyba.jpeg', 'sodyba2.jpeg', 'sodyba3.jpeg', 'sodyba4.jpeg']
-const carouselImages = ['sodyba-winter.jpg', 'sodyba-winter-2.jpg', 'sodyba-winter-3.jpg', 'sodyba-winter-4.jpg', 'sodyba-winter-5.jpg']
+const carouselImages = [
+  'sodyba-winter',
+  'sodyba-winter-2',
+  'sodyba-winter-3',
+  'sodyba-winter-4',
+  'sodyba-winter-5',
+].map((image) => ({
+  file: `images/carousel/${image}-1920.jpg`,
+  smallFile: `images/carousel/${image}-960.jpg`,
+}))
 
 /*
 const archivedGalleryImages = [
@@ -47,6 +56,8 @@ const winterPhotoNumbers = [
 
 const galleryImages = winterPhotoNumbers.map((photoNumber) => ({
   file: `winter/winter-${photoNumber}.jpg`,
+  smallFile: `winter/small/winter-${photoNumber}.jpg`,
+  thumbnailFile: `winter/thumbs/winter-${photoNumber}.jpg`,
   category: 'Sodyba žiemą',
 }))
 
@@ -150,7 +161,15 @@ function App() {
           <button className="icon" type="button" onClick={() => setSelectedImage(null)} aria-label="Uždaryti nuotrauką">×</button>
         </div>
         <div className="image-box">
-          {selectedImage && <img src={`/images/${selectedImage.file}`} alt={selectedImage.category} />}
+          {selectedImage && (
+            <img
+              src={`/images/${selectedImage.file}`}
+              srcSet={`/images/${selectedImage.smallFile} 800w, /images/${selectedImage.file} 1600w`}
+              sizes="90vw"
+              alt={selectedImage.category}
+              decoding="async"
+            />
+          )}
         </div>
       </div>
       <button
@@ -193,8 +212,17 @@ function App() {
             <div className="carousel__track-container">
               <ul className="carousel__track" style={{ transform: `translateX(-${slide * 100}%)` }}>
                 {carouselImages.map((image, index) => (
-                  <li className="carousel__slide" key={image}>
-                    <img className="carousel__image" src={`/${image}`} alt={`Sodybos vaizdas ${index + 1}`} />
+                  <li className="carousel__slide" key={image.file}>
+                    <img
+                      className="carousel__image"
+                      src={`/${image.file}`}
+                      srcSet={`/${image.smallFile} 960w, /${image.file} 1920w`}
+                      sizes="(max-width: 768px) 94vw, 90vw"
+                      alt={`Sodybos vaizdas ${index + 1}`}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                    />
                   </li>
                 ))}
               </ul>
@@ -283,7 +311,11 @@ function App() {
                   <img
                     key={featuredImage.file}
                     src={`/images/${featuredImage.file}`}
+                    srcSet={`/images/${featuredImage.smallFile} 800w, /images/${featuredImage.file} 1600w`}
+                    sizes="(max-width: 800px) 100vw, 1570px"
                     alt={featuredImage.category}
+                    decoding="async"
+                    fetchPriority="high"
                   />
                 </button>
                 <button
@@ -322,7 +354,12 @@ function App() {
                     aria-label={`Rodyti nuotrauką ${index + 1}: ${image.category}`}
                     aria-pressed={featuredImage.file === image.file}
                   >
-                    <img src={`/images/${image.file}`} alt="" loading="lazy" />
+                    <img
+                      src={`/images/${image.thumbnailFile}`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </button>
                 ))}
               </div>
