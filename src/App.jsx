@@ -54,6 +54,7 @@ const galleryImages = winterPhotoNumbers.map((photoNumber) => ({
 }))
 
 function App() {
+  const currentYear = new Date().getFullYear()
   const [slide, setSlide] = useState(0)
   const [featuredImage, setFeaturedImage] = useState(galleryImages[0])
   const galleryThumbnailsRef = useRef(null)
@@ -403,7 +404,7 @@ function App() {
             <a href="https://maps.google.com/?q=55.93609,22.345365">Sakalų I km., Viešvėnų sen., Telšių rajonas</a>
           </div>
         </div>
-        <a className="copyright">© 2027 Sodyba Sakalų slėnis</a>
+        <a className="copyright">© {currentYear} Sodyba Sakalų slėnis</a>
       </footer>
     </>
   )
