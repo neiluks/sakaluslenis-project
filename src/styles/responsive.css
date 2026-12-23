@@ -59,15 +59,6 @@ html {
   width: min(90%, 1570px);
 }
 
-.items {
-  padding: 0 16px;
-}
-
-nav .items .item {
-  min-height: 44px;
-  padding: 9px 18px;
-}
-
 .gallery-showcase {
   padding: 0 clamp(12px, 3vw, 50px);
 }
@@ -232,17 +223,12 @@ nav .items .item {
     gap: 8px;
   }
 
-  nav .items .item {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
   .gallery-container {
     gap: 6px;
   }
 
   .gallery-container .image {
-    flex-basis: calc((100% - 12px) / 3);
+    flex-basis: clamp(120px, 38vw, 180px);
   }
 
   .logos-container {

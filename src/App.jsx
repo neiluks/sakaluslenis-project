@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './styles/background.css'
 import './styles/general.css'
 import './styles/header.css'
@@ -33,21 +33,10 @@ const galleryImages = [
   ]),
 ].map(([file, category]) => ({ file, category }))
 
-const categories = [
-  ['visi', 'Visi'],
-  ['gyvenamos patalpos', 'Gyvenamos patalpos'],
-  ['banketinė salė', 'Banketinė salė'],
-  ['pirtis', 'Pirtis'],
-  ['laisvalaikis', 'Laisvalaikis'],
-]
-
-const initialGalleryImageCount = 8
-
 function App() {
   const [slide, setSlide] = useState(0)
-  const [filter, setFilter] = useState('visi')
-  const [showAllImages, setShowAllImages] = useState(false)
   const [featuredImage, setFeaturedImage] = useState(galleryImages[0])
+  const galleryThumbnailsRef = useRef(null)
   const [prefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -73,64 +62,61 @@ function App() {
     setSlide(Math.min(Math.max(nextSlide, 0), carouselImages.length - 1))
   }
 
-  const filteredGalleryImages = useMemo(
-    () => galleryImages.filter((image) => filter === 'visi' || image.category === filter),
-    [filter],
-  )
-  const visibleGalleryImages = useMemo(
-    () => (showAllImages
-      ? filteredGalleryImages
-      : filteredGalleryImages.slice(0, initialGalleryImageCount)),
-    [filteredGalleryImages, showAllImages],
-  )
-
   useEffect(() => {
     if (
       prefersReducedMotion ||
       isGalleryInteractionPaused ||
-      filteredGalleryImages.length < 2
+      galleryImages.length < 2
     ) {
       return undefined
     }
 
     const timeoutId = window.setTimeout(() => {
-      const currentIndex = filteredGalleryImages.findIndex(
+      const currentIndex = galleryImages.findIndex(
         (image) => image.file === featuredImage.file,
       )
-      const nextIndex = (currentIndex + 1) % filteredGalleryImages.length
-      setFeaturedImage(filteredGalleryImages[nextIndex])
+      const nextIndex = (currentIndex + 1) % galleryImages.length
+      setFeaturedImage(galleryImages[nextIndex])
     }, 5000)
 
     return () => window.clearTimeout(timeoutId)
   }, [
     featuredImage.file,
-    filteredGalleryImages,
     isGalleryInteractionPaused,
     prefersReducedMotion,
   ])
 
-  const selectGalleryCategory = (name) => {
-    const firstImage = galleryImages.find(
-      (image) => name === 'visi' || image.category === name,
-    )
-    setFilter(name)
-    setShowAllImages(false)
-    if (firstImage) setFeaturedImage(firstImage)
-  }
+  useEffect(() => {
+    const container = galleryThumbnailsRef.current
+    const activeThumbnail = container?.querySelector('.image.active')
+    if (!container || !activeThumbnail) return
 
-  const toggleGalleryImages = () => {
-    setShowAllImages((isExpanded) => !isExpanded)
-  }
+    const containerBounds = container.getBoundingClientRect()
+    const thumbnailBounds = activeThumbnail.getBoundingClientRect()
+    const scrollBehavior = prefersReducedMotion ? 'instant' : 'smooth'
+
+    if (thumbnailBounds.left < containerBounds.left) {
+      container.scrollBy({
+        left: thumbnailBounds.left - containerBounds.left - 8,
+        behavior: scrollBehavior,
+      })
+    } else if (thumbnailBounds.right > containerBounds.right) {
+      container.scrollBy({
+        left: thumbnailBounds.right - containerBounds.right + 8,
+        behavior: scrollBehavior,
+      })
+    }
+  }, [featuredImage.file, prefersReducedMotion])
 
   const moveGalleryImage = (direction) => {
-    if (filteredGalleryImages.length < 2) return
+    if (galleryImages.length < 2) return
 
-    const currentIndex = filteredGalleryImages.findIndex(
+    const currentIndex = galleryImages.findIndex(
       (image) => image.file === featuredImage.file,
     )
-    const nextIndex = (Math.max(currentIndex, 0) + direction + filteredGalleryImages.length)
-      % filteredGalleryImages.length
-    setFeaturedImage(filteredGalleryImages[nextIndex])
+    const nextIndex = (Math.max(currentIndex, 0) + direction + galleryImages.length)
+      % galleryImages.length
+    setFeaturedImage(galleryImages[nextIndex])
   }
 
   return (
@@ -257,23 +243,6 @@ function App() {
 
           <section className="wrapper">
             <h2 id="galerija" className="gallery">Galerija</h2>
-            <nav aria-label="Galerijos kategorijos">
-              <div className="items">
-                {categories.map(([name, label]) => (
-                  <button
-                    className={`item${filter === name ? ' active' : ''}`}
-                    data-name={name}
-                    key={name}
-                    onClick={() => selectGalleryCategory(name)}
-                    type="button"
-                    aria-pressed={filter === name}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </nav>
-
             <div
               className="gallery-showcase"
               onMouseEnter={() => setIsGalleryInteractionPaused(true)}
@@ -305,7 +274,7 @@ function App() {
                   type="button"
                   onClick={() => moveGalleryImage(-1)}
                   aria-label="Ankstesnė galerijos nuotrauka"
-                  disabled={filteredGalleryImages.length < 2}
+                  disabled={galleryImages.length < 2}
                 >
                   &larr;
                 </button>
@@ -314,7 +283,7 @@ function App() {
                   type="button"
                   onClick={() => moveGalleryImage(1)}
                   aria-label="Kita galerijos nuotrauka"
-                  disabled={filteredGalleryImages.length < 2}
+                  disabled={galleryImages.length < 2}
                 >
                   &rarr;
                 </button>
@@ -322,10 +291,11 @@ function App() {
               <div
                 id="gallery-images"
                 className="gallery-container"
+                ref={galleryThumbnailsRef}
                 role="group"
                 aria-label="Galerijos miniatiūros"
               >
-                {visibleGalleryImages.map((image, index) => (
+                {galleryImages.map((image, index) => (
                   <button
                     className={`image show${featuredImage.file === image.file ? ' active' : ''}`}
                     data-name={image.category}
@@ -340,19 +310,6 @@ function App() {
                 ))}
               </div>
             </div>
-            {filteredGalleryImages.length > initialGalleryImageCount && (
-              <div className="gallery-toggle-container">
-                <button
-                  className="gallery-toggle-button"
-                  type="button"
-                  aria-controls="gallery-images"
-                  aria-expanded={showAllImages}
-                  onClick={toggleGalleryImages}
-                >
-                  {showAllImages ? 'Rodyti mažiau' : 'Rodyti daugiau'}
-                </button>
-              </div>
-            )}
 
             <section className="reserve-container" aria-label="Rezervacija">
               <h2 id="reserve" className="reserve">Rezervuok jau dabar</h2>
