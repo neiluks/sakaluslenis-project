@@ -163,19 +163,7 @@ img { max-width: 100%; }
   display: flex;
   align-items: center;
   padding: 1px 9px 1px 9px;
-  justify-content: space-between;
-}
-
-.preview-box .details .title {
-  display: flex;
-  font-weight: 700;
-  font-size: 11px;
-}
-
-.details .title span {
-  margin: 0;
-  margin-left: 5px;
-  font-weight: 300;
+  justify-content: flex-end;
 }
 
 .details .icon {

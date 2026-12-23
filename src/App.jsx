@@ -22,27 +22,20 @@ const carouselImages = [
 
 /*
 const archivedGalleryImages = [
-  ['pirmas-aukstas-1.jpeg', 'gyvenamos patalpos'],
-  ['pirmas-aukstas-6.jpeg', 'banketinė salė'],
-  ['pirmas-aukstas-2.jpeg', 'banketinė salė'],
-  ['pirmas-aukstas-3.jpeg', 'gyvenamos patalpos'],
-  ['pirmas-aukstas-7.jpeg', 'gyvenamos patalpos'],
-  ['pirmas-aukstas-9.jpeg', 'banketinė salė'],
-  ['pirmas-aukstas-10.jpeg', 'gyvenamos patalpos'],
-  ['pirmas-aukstas-11.jpeg', 'gyvenamos patalpos'],
-  ...Array.from({ length: 12 }, (_, index) => [
-    `antras-aukstas-${index + 1}.jpeg`,
-    'gyvenamos patalpos',
-  ]),
-  ...[1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((number) => [
-    `laukas-${number}.jpeg`,
-    'laisvalaikis',
-  ]),
-  ...Array.from({ length: 5 }, (_, index) => [
-    `pirtis-${index + 1}.jpeg`,
-    'pirtis',
-  ]),
-].map(([file, category]) => ({ file, category }))
+  'pirmas-aukstas-1.jpeg',
+  'pirmas-aukstas-6.jpeg',
+  'pirmas-aukstas-2.jpeg',
+  'pirmas-aukstas-3.jpeg',
+  'pirmas-aukstas-7.jpeg',
+  'pirmas-aukstas-9.jpeg',
+  'pirmas-aukstas-10.jpeg',
+  'pirmas-aukstas-11.jpeg',
+  ...Array.from({ length: 12 }, (_, index) => `antras-aukstas-${index + 1}.jpeg`),
+  ...[1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(
+    (number) => `laukas-${number}.jpeg`,
+  ),
+  ...Array.from({ length: 5 }, (_, index) => `pirtis-${index + 1}.jpeg`),
+].map((file) => ({ file }))
 */
 
 const winterPhotoNumbers = [
@@ -58,7 +51,6 @@ const galleryImages = winterPhotoNumbers.map((photoNumber) => ({
   file: `winter/winter-${photoNumber}.jpg`,
   smallFile: `winter/small/winter-${photoNumber}.jpg`,
   thumbnailFile: `winter/thumbs/winter-${photoNumber}.jpg`,
-  category: 'Sodyba žiemą',
 }))
 
 function App() {
@@ -170,7 +162,6 @@ function App() {
         aria-label="Nuotraukos peržiūra"
       >
         <div className="details">
-          <span className="title">Nuotrauka: <span>{selectedImage?.category}</span></span>
           <button className="icon" type="button" onClick={() => setSelectedImage(null)} aria-label="Uždaryti nuotrauką">×</button>
         </div>
         <div className="image-box">
@@ -179,7 +170,7 @@ function App() {
               src={`/images/${selectedImage.file}`}
               srcSet={`/images/${selectedImage.smallFile} 800w, /images/${selectedImage.file} 1600w`}
               sizes="90vw"
-              alt={selectedImage.category}
+              alt="Sodybos žiemą nuotrauka"
               decoding="async"
             />
           )}
@@ -321,7 +312,7 @@ function App() {
                     src={`/images/${featuredImage.file}`}
                     srcSet={`/images/${featuredImage.smallFile} 800w, /images/${featuredImage.file} 1600w`}
                     sizes="(max-width: 800px) 100vw, 1570px"
-                    alt={featuredImage.category}
+                    alt="Sodybos žiemą nuotrauka"
                     decoding="async"
                     fetchPriority="high"
                   />
@@ -355,11 +346,10 @@ function App() {
                 {galleryImages.map((image, index) => (
                   <button
                     className={`image show${featuredImage.file === image.file ? ' active' : ''}`}
-                    data-name={image.category}
                     key={image.file}
                     onClick={() => setFeaturedImage(image)}
                     type="button"
-                    aria-label={`Rodyti nuotrauką ${index + 1}: ${image.category}`}
+                    aria-label={`Rodyti nuotrauką ${index + 1}`}
                     aria-pressed={featuredImage.file === image.file}
                   >
                     <img
