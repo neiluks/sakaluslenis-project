@@ -8,9 +8,11 @@ import './styles/footer.css'
 import './styles/map.css'
 import './styles/responsive.css'
 
-const carouselImages = ['sodyba.jpeg', 'sodyba2.jpeg', 'sodyba3.jpeg', 'sodyba4.jpeg']
+// const carouselImages = ['sodyba.jpeg', 'sodyba2.jpeg', 'sodyba3.jpeg', 'sodyba4.jpeg']
+const carouselImages = ['sodyba-winter.jpg', 'sodyba-winter-2.jpg', 'sodyba-winter-3.jpg', 'sodyba-winter-4.jpg', 'sodyba-winter-5.jpg']
 
-const galleryImages = [
+/*
+const archivedGalleryImages = [
   ['pirmas-aukstas-1.jpeg', 'gyvenamos patalpos'],
   ['pirmas-aukstas-6.jpeg', 'banketinė salė'],
   ['pirmas-aukstas-2.jpeg', 'banketinė salė'],
@@ -32,6 +34,21 @@ const galleryImages = [
     'pirtis',
   ]),
 ].map(([file, category]) => ({ file, category }))
+*/
+
+const winterPhotoNumbers = [
+  '6694', '6701', '6705', '6708', '6715', '6724', '6735', '6739',
+  '6740', '6745', '6748', '6766', '6772', '6776', '6780', '6783',
+  '6808', '6809', '6814', '6819', '6821', '6823', '6826', '6827',
+  '6832', '6833', '6837', '6838', '6844', '6847', '6848', '6852',
+  '6855', '6861', '6870', '6878', '6881', '6893', '6894', '6898',
+  '6908', '6913', '6917', '6920', '6927', '6929', '6935',
+]
+
+const galleryImages = winterPhotoNumbers.map((photoNumber) => ({
+  file: `winter/winter-${photoNumber}.jpg`,
+  category: 'Sodyba žiemą',
+}))
 
 function App() {
   const [slide, setSlide] = useState(0)
@@ -129,7 +146,7 @@ function App() {
         aria-label="Nuotraukos peržiūra"
       >
         <div className="details">
-          <span className="title">Kategorija: <span>{selectedImage?.category}</span></span>
+          <span className="title">Nuotrauka: <span>{selectedImage?.category}</span></span>
           <button className="icon" type="button" onClick={() => setSelectedImage(null)} aria-label="Uždaryti nuotrauką">×</button>
         </div>
         <div className="image-box">
