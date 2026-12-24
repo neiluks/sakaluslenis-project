@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PhotoGallery, SiteFooter, SiteHeader } from './SharedComponents'
+import { PhotoGallery, SiteFooter, SiteHeader, MapSection, Reservation } from './SharedComponents'
 
 const carouselImages = [
   'sodyba-winter',
@@ -149,30 +149,11 @@ export default function SodybaPage() {
               imageAlt="Sodybos žiemą nuotrauka"
             />
 
-            <section className="reserve-container" aria-label="Rezervacija">
-              <h2 id="reserve" className="reserve">Rezervuok jau dabar</h2>
-              <a className="phone-number" href="tel:+37068664809">+37068664809</a>
-              <div className="or-text">arba</div>
-              <div className="logos-container">
-                <a target="_blank" rel="noreferrer" href="https://www.prieezero.lt/lt/apgyvendinimas/sodyba-sakalu-slenis-4415/">
-                  <img className="prie-ezero-logo" src="/icons/Prie-ezero-logo.png" alt="Rezervuoti per Prie ežero" />
-                </a>
-                <a target="_blank" rel="noreferrer" href="https://www.booking.com/hotel/lt/sodyba-quot-sakalu-slenis-quot.lt.html">
-                  <img className="booking-logo" src="/icons/Booking-logo.png" alt="Rezervuoti per Booking.com" />
-                </a>
-              </div>
-            </section>
+            <Reservation />
           </section>
 
           <h2 className="destination">Kur mus rasti</h2>
-          <div className="map-container">
-            <iframe
-              id="map"
-              title="Sakalų slėnio vieta žemėlapyje"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=22.325365%2C55.92609%2C22.365365%2C55.94609&layer=mapnik&marker=55.93609%2C22.345365"
-              loading="lazy"
-            />
-          </div>
+          <MapSection />
           <p className="closing-text">Sodyba „Sakalų slėnis” laukia svečių bet kuriuo metų laiku!</p>
         </main>
       </div>

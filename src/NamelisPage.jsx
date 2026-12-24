@@ -1,5 +1,4 @@
-import './styles/namelis.css'
-import { PhotoGallery, SiteFooter, SiteHeader } from './SharedComponents'
+import { PhotoGallery, SiteFooter, SiteHeader, MapSection, Reservation } from './SharedComponents'
 
 const namelisPhotoNumbers = [
   '6791', '6756', '6758', '6761', '6786',
@@ -21,10 +20,9 @@ export default function NamelisPage() {
         <div className="welcome-texts-namelis">
           <img className="sakalu-slenis-logo" src="/icons/logotipai/logo-02-motto-namelis.png" alt="Sakalų slėnis" />
         </div>
-      </div>
 
-      <SiteHeader isNamelisPage />
-      <div className="background namelis-background">
+
+        <SiteHeader isNamelisPage />
         <main className="namelis-content" aria-label="Namelis">
           <section className="wrapper">
             <PhotoGallery
@@ -33,8 +31,13 @@ export default function NamelisPage() {
               headingId="galerija"
               imageAlt="Sodybos namelio žiemos nuotrauka"
             />
+            <Reservation />
           </section>
         </main>
+
+        <h2 className="destination">Kur mus rasti</h2>
+        <MapSection />
+        <p className="closing-text">Sodyba „Sakalų slėnis” laukia svečių bet kuriuo metų laiku!</p>
       </div>
       <SiteFooter />
     </div>
