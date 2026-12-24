@@ -1,4 +1,5 @@
 import './styles/namelis.css'
+import { PhotoGallery, SiteFooter, SiteHeader } from './SharedComponents'
 
 const namelisPhotoNumbers = [
   '6791', '6756', '6758', '6761', '6786',
@@ -13,11 +14,7 @@ const namelisGalleryImages = namelisPhotoNumbers.map((photoNumber) => ({
   thumbnailFile: `namelis-winter/thumbs/namelis-winter-${photoNumber}.jpg`,
 }))
 
-export default function NamelisPage({
-  PhotoGallery,
-  SiteFooter,
-  SiteHeader,
-}) {
+export default function NamelisPage() {
   return (
     <div className="namelis-page">
       <SiteHeader isNamelisPage />
