@@ -7,7 +7,7 @@ import './styles/gallery.css'
 import './styles/footer.css'
 import './styles/map.css'
 import './styles/responsive.css'
-import './styles/namelis.css'
+import NamelisPage from './NamelisPage'
 
 // const carouselImages = ['sodyba.jpeg', 'sodyba2.jpeg', 'sodyba3.jpeg', 'sodyba4.jpeg']
 const carouselImages = [
@@ -54,20 +54,7 @@ const galleryImages = winterPhotoNumbers.map((photoNumber) => ({
   thumbnailFile: `winter/thumbs/winter-${photoNumber}.jpg`,
 }))
 
-const namelisPhotoNumbers = [
-  '6756', '6758', '6761', '6786', '6791',
-  '6793', '6796', '6799', '6806',
-  '6939', '6941', '6942', '6944',
-  '6947', '6950', '6962', '6967',
-]
-
-const namelisGalleryImages = namelisPhotoNumbers.map((photoNumber) => ({
-  file: `namelis-winter/namelis-winter-${photoNumber}.jpg`,
-  smallFile: `namelis-winter/small/namelis-winter-${photoNumber}.jpg`,
-  thumbnailFile: `namelis-winter/thumbs/namelis-winter-${photoNumber}.jpg`,
-}))
-
-function PhotoGallery({ images, title, headingId, imageAlt }) {
+export function PhotoGallery({ images, title, headingId, imageAlt }) {
   const [featuredImage, setFeaturedImage] = useState(images[0])
   const galleryThumbnailsRef = useRef(null)
   const [prefersReducedMotion] = useState(
@@ -248,7 +235,7 @@ function PhotoGallery({ images, title, headingId, imageAlt }) {
   )
 }
 
-function SiteHeader({ isNamelisPage = false }) {
+export function SiteHeader({ isNamelisPage = false }) {
   const sectionLink = (section) => {
     if (!isNamelisPage) return `#${section}`
     return section === 'galerija' ? '#galerija' : `/#${section}`
@@ -277,7 +264,7 @@ function SiteHeader({ isNamelisPage = false }) {
   )
 }
 
-function SiteFooter() {
+export function SiteFooter() {
   const currentYear = new Date().getFullYear()
 
   return (
@@ -298,30 +285,15 @@ function SiteFooter() {
   )
 }
 
-function NamelisPage() {
-  return (
-    <div className="namelis-page">
-      <SiteHeader isNamelisPage />
-      <div className="background namelis-background">
-        <main className="namelis-content" aria-label="Namelis">
-          <section className="wrapper">
-            <PhotoGallery
-              images={namelisGalleryImages}
-              title="Galerija"
-              headingId="galerija"
-              imageAlt="Sodybos namelio žiemos nuotrauka"
-            />
-          </section>
-        </main>
-      </div>
-      <SiteFooter />
-    </div>
-  )
-}
-
 function App() {
   return window.location.pathname.replace(/\/$/, '') === '/namelis'
-    ? <NamelisPage />
+    ? (
+      <NamelisPage
+        PhotoGallery={PhotoGallery}
+        SiteFooter={SiteFooter}
+        SiteHeader={SiteHeader}
+      />
+    )
     : <HomePage />
 }
 
