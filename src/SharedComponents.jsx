@@ -46,17 +46,14 @@ export function PhotoGallery({ images, title, headingId, imageAlt }) {
 
     const containerBounds = container.getBoundingClientRect()
     const thumbnailBounds = activeThumbnail.getBoundingClientRect()
-    const scrollBehavior = prefersReducedMotion ? 'instant' : 'smooth'
 
     if (thumbnailBounds.left < containerBounds.left) {
       container.scrollBy({
         left: thumbnailBounds.left - containerBounds.left - 8,
-        behavior: scrollBehavior,
       })
     } else if (thumbnailBounds.right > containerBounds.right) {
       container.scrollBy({
         left: thumbnailBounds.right - containerBounds.right + 8,
-        behavior: scrollBehavior,
       })
     }
   }, [featuredImage.file, prefersReducedMotion])
@@ -166,22 +163,38 @@ export function PhotoGallery({ images, title, headingId, imageAlt }) {
 
 export function SiteHeader({ isNamelisPage = false }) {
   const sectionLink = (section) => {
+    if (section === 'pradzia') return '#top'
+    if (section === 'kontaktai') return '#kontaktai'
     if (!isNamelisPage) return `#${section}`
     return section === 'galerija' ? '#galerija' : `/#${section}`
+  }
+
+  const scrollToTop = (event) => {
+    event.preventDefault()
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }
+
+  const scrollToBottom = (event) => {
+    event.preventDefault()
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      left: 0,
+      behavior: 'smooth',
+    })
   }
 
   return (
     <header className="header">
       <div className="sections">
         <div className="left-section">
-          <a href={isNamelisPage ? '/' : '#top'} aria-label="Sakalų slėnis – pradžia">
+          <a href="/" aria-label="Sakalų slėnis – pradžia">
             <img className="falcon-icon" src="/icons/logotipai/falcon-logo.png" alt="Sakalų slėnis" />
           </a>
         </div>
         <nav className="right-section" aria-label="Pagrindinė navigacija">
-          <div className="section"><a href={sectionLink('pradzia')}>Pradžia</a></div>
+          <div className="section"><a href={sectionLink('pradzia')} onClick={scrollToTop}>Pradžia</a></div>
           <div className="section"><a href={sectionLink('galerija')}>Galerija</a></div>
-          <div className="section"><a href={sectionLink('kontaktai')}>Kontaktai</a></div>
+          <div className="section"><a href={sectionLink('kontaktai')} onClick={scrollToBottom}>Kontaktai</a></div>
           <div className="section">
             <a href={isNamelisPage ? '/' : '/namelis/'}>
               {isNamelisPage ? 'Sodyba' : 'Namelis'}
