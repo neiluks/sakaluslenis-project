@@ -1,13 +1,18 @@
 .namelis-page {
   display: flex;
+  width: 100%;
   min-height: 100vh;
   flex-direction: column;
+  background: radial-gradient(rgb(227, 168, 80), rgb(233, 120, 79));
+}
+
+.namelis-page > .background {
+  width: 100%;
 }
 
 .namelis-background {
   display: flex;
   flex: 1;
-  margin-top: 65px;
   background: radial-gradient(rgb(227, 168, 80), rgb(233, 120, 79));
 }
 

@@ -17,6 +17,12 @@ const namelisGalleryImages = namelisPhotoNumbers.map((photoNumber) => ({
 export default function NamelisPage() {
   return (
     <div className="namelis-page">
+      <div id="top" className="background">
+        <div className="welcome-texts-namelis">
+          <img className="sakalu-slenis-logo" src="/icons/logotipai/logo-02-motto-namelis.png" alt="Sakalų slėnis" />
+        </div>
+      </div>
+
       <SiteHeader isNamelisPage />
       <div className="background namelis-background">
         <main className="namelis-content" aria-label="Namelis">
