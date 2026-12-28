@@ -144,7 +144,6 @@ export default function SodybaPage() {
               images={galleryImages}
               title="Galerija"
               headingId="galerija"
-              imageAlt="Sodybos žiemą nuotrauka"
             />
 
             <Reservation />
