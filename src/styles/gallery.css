@@ -58,27 +58,12 @@ img { max-width: 100%; }
   z-index: 1;
 }
 
-.gallery-slide-button:hover:not(:disabled) {
-  border-color: rgb(100, 139, 232);
-  background: rgba(37, 82, 160, 0.807);
-}
-
-.gallery-slide-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
 .gallery-slide-button--previous {
   left: 12px;
 }
 
 .gallery-slide-button--next {
   right: 12px;
-}
-
-.gallery-slide-button:focus-visible {
-  outline: 2px solid rgb(100, 139, 232);
-  outline-offset: 3px;
 }
 
 .gallery-container {
