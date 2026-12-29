@@ -59,8 +59,8 @@ img { max-width: 100%; }
 }
 
 .gallery-slide-button:hover:not(:disabled) {
-  border-color: rgb(102, 192, 244);
-  background: rgba(30, 65, 90, 0.92);
+  border-color: rgb(100, 139, 232);
+  background: rgba(37, 82, 160, 0.807);
 }
 
 .gallery-slide-button:disabled {
@@ -77,7 +77,7 @@ img { max-width: 100%; }
 }
 
 .gallery-slide-button:focus-visible {
-  outline: 2px solid rgb(102, 192, 244);
+  outline: 2px solid rgb(100, 139, 232);
   outline-offset: 3px;
 }
 
@@ -92,7 +92,7 @@ img { max-width: 100%; }
   padding: 0 0 12px;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-color: rgb(96, 96, 96) transparent;
+  scrollbar-color: rgb(132, 132, 132) transparent;
   scrollbar-width: thin;
 }
 
@@ -111,17 +111,17 @@ img { max-width: 100%; }
 }
 
 .gallery-container .image:focus-visible {
-  outline: 2px solid rgb(102, 192, 244);
+  outline: 2px solid rgb(100, 139, 232);
   outline-offset: 2px;
 }
 
 .gallery-container .image:hover {
-  opacity: 1;
-  transform: translateY(-2px);
+  opacity: .5;
+  border-color: rgb(100, 139, 232);
 }
 
 .gallery-container .image.active {
-  border-color: rgb(102, 192, 244);
+  border-color: rgb(100, 139, 232);
   opacity: 1;
 }
 
