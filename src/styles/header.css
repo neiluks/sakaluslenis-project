@@ -48,3 +48,19 @@
   height: 38px;
   cursor: pointer;
 }
+
+.namelis-button {
+  font-family: Merriweather;
+  background: transparent;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 4px;
+  color: white;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.namelis-button:hover {
+  background: rgb(227, 168, 80);
+  color: white;
+}

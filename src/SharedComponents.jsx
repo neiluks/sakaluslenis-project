@@ -196,9 +196,9 @@ export function SiteHeader({ isNamelisPage = false }) {
           <div className="section"><a href={sectionLink('galerija')}>Galerija</a></div>
           <div className="section"><a href={sectionLink('kontaktai')} onClick={scrollToBottom}>Kontaktai</a></div>
           <div className="section">
-            <a href={isNamelisPage ? '/' : '/namelis/'}>
+            <button className="namelis-button" onClick={() => window.location.href = isNamelisPage ? '/' : '/namelis/'}>
               {isNamelisPage ? 'Sodyba' : 'Namelis'}
-            </a>
+            </button>
           </div>
         </nav>
       </div>
